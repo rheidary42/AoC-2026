@@ -1,0 +1,10 @@
+[package]
+name = "D1"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+[[bin]]
+name = "D1"
+path = "main.rs"
