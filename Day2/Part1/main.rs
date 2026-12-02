@@ -10,25 +10,10 @@ fn main()
 	let mut sum: u32 = 0;
 	let mut prev: i32 = 1;
 
-	const RING: [u8; 6] = [b'r', b'o', b'y', b'g', b'b', b'v'];
-	
-	let mut data: Vec<u8> = f.bytes().map(|b| b.unwrap()).collect();
-
-	data.sort_by_key(|&b|
+	for byte in f.bytes()
 	{
-		let p = RING.iter().position(|&c| c == b).unwrap();
-		if p == 0
-		{
-			0
-		}
-		else
-		{
-			6 - p
-		}
-	});
-
-	for &b in &data
-	{		
+		let b = byte.unwrap();
+		
 		let n = match b
 		{
 			b'r' => 1,
